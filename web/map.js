@@ -2,7 +2,7 @@
    Pan with one finger, pinch or scroll to zoom, double-tap to zoom in, tap a symbol to pick it, hold to drop a pin. */
 {
 const KX = 111.32 * Math.cos(28.2 * Math.PI / 180), KY = 110.9, MINZ = 0.28, MAXZ = 90;
-const C = { bg: '#0a1029', near: '#0e1634', land: '#121c41', edge: '#2a3b78', lake: '#1a3170', river: '#1f3b7c', road: '#283a77', main: '#364c92',
+const C = { bg: '#0a1029', near: '#0a1029', land: '#121c41', edge: '#2a3b78', lake: '#1a3170', river: '#1f3b7c', road: '#283a77', main: '#364c92',
   glow: 'rgba(122,162,255,.28)', route: '#e4ecff', done: 'rgba(170,186,235,.38)', text: '#d4ddfa', small: '#9aa9da', halo: '#0b1330', pin: '#e8364f', you: '#ffd166' };
 const TINT = { 1: '#ff9d6c', 2: '#ffb86b', 4: '#6cb8ff', 5: '#6cb8ff', 6: '#5fd39b', 7: '#ffd166', 8: '#ffd166', 9: '#ffd166', 10: '#c3a6ff', 11: '#6cb8ff', 12: '#5fd39b', 13: '#c3a6ff', 14: '#5fd39b' };
 const ICON = { 1: 'temple_hindu', 2: 'temple_buddhist', 4: 'water', 5: 'waves', 6: 'forest', 7: 'museum', 8: 'castle', 9: 'fort', 10: 'landscape', 11: 'hot_tub', 12: 'landscape', 13: 'attractions', 14: 'park' };
