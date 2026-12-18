@@ -9,7 +9,7 @@ P
 q() { "$@" 2>&1 | grep -v "^Picked up\|^Note:\|^warning\|warnings\?$" || true; }
 q javac -nowarn $X -d "$T/tool" $H/Hollow.java; q java $X -cp "$T/tool" Hollow jar "$AJ" "$T/hollow.jar"
 q javac -nowarn -Xlint:-options -source 8 -target 8 -cp "$T/hollow.jar" -d "$T/fake" $(find "$T/src" -name '*.java')
-printf 'package com.dhukka.nightbus; final class R { static final class raw { static final int alarm = 1; } static final class drawable { static final int ic_bus = 2; } }' > "$T/R.java"
+printf 'package com.dhukka.nightbus; final class R { static final class raw { static final int alarm = 1, chime = 3; } static final class drawable { static final int ic_bus = 2, ic_alarm = 4, alarm_bg = 5; } }' > "$T/R.java"
 q javac -nowarn -Xlint:-options -source 11 -target 11 -cp "$AJ" -d "$T/app" "$T/R.java" $S/*.java; q java $X -cp "$T/tool" Hollow clock "$T/app/com/dhukka/nightbus"
 q javac -nowarn -Xlint:-options -source 11 -target 11 -cp "$T/fake:$T/app:$T/hollow.jar" -d "$T/ride" $H/Ride.java
 node -e "

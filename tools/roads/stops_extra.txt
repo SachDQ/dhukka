@@ -1,0 +1,25 @@
+# Stops and places checked one by one (OpenStreetMap, local news and school lists), around Butwal for now.
+# name | Nepali name | lat lon | stop or visit kind | note
+Dhawah|ढवाह|27.6859 83.40858|s|Highway stop, Butwal-12
+Nayagaun|नयाँगाउँ|27.68597 83.42292|s|Highway stop, Butwal-12
+Belbas|बेलबास|27.68686 83.43209|s|Highway neighbourhood, Butwal-13
+Jholunge Pul|झोलुङ्गे पुल|27.68601 83.44569|s|Bridge and highway stop, Belbas
+Shanti Chowk|शान्ति चोक|27.68806 83.43926|s|Highway junction, Butwal-13
+Tamnagar|तामनगर|27.68454 83.39661|s|Highway stop, Butwal-12
+Rajmarg Chauraha||27.68574 83.46505|s|Junction for Bhairahawa and Lumbini
+Butwal Bus Park||27.69437 83.46435|s|Long-distance buses
+Traffic Chowk||27.70199 83.46623|s|Middle of Butwal
+Ujelapur|उजेलापुर|27.67611 83.41327|v|Village, Butwal-14
+Belbhariya|बेलभरिया|27.672 83.4232|v|Village, Butwal-14
+Hirapur|हिरापुर|27.65671 83.39573|v|Village, Shuddhodhan-2
+Semlar|सेमलार|27.66921 83.393|v|Village, Butwal-15
+Naharpur|नहरपुर|27.68425 83.44575|v|South of Jholunge Pul
+Binayakpur|विनायकपुर|27.66582 83.40547|v|Hamlet, Butwal-14
+Motipur|मोतिपुर|27.65763 83.43425|v|Village, Butwal
+Pakaudi Chowk||27.65627 83.41427|v|Junction south of Ujelapur
+Chitwan National Park, Sauraha|चितवन राष्ट्रिय निकुञ्ज, सौराहा|27.577868 84.494514|6|Park gate and lodges
+Muktinath Dham, Nayagaun|मुक्तिनाथ धाम|27.68302 83.41949|1|Temple between the highway and the river
+Mini Phewa Tal||27.6586 83.3815|4|Lake with small boats, Semlar
+Tinau Waterpark||27.67608 83.44314|13|Slides and pools
+Hill Park, Butwal||27.69618 83.47138|12|Lookout over Butwal
+Old Tinau Jholunge Pul||27.70785 83.46234|13|116 m footbridge between the bazaars

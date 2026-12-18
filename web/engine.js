@@ -85,8 +85,8 @@ class Net {
 const MIN = 60000, SLOWEST = 0.9, FASTEST = 1.7, MARGIN = 0.85;
 class Trip {
   /* dest: place index or {lat,lon,name}; lead: minutes of warning; big: big-bus route guess (the other way is kept too, so a detour is not mistaken for a wrong bus) */
-  constructor(net, { dest, lead = 20, big = true, now }) {
-    this.net = net; this.lead = lead; this.plan = net.plan(dest, big); this.other = net.plan(dest, !big); this.started = now;
+  constructor(net, { dest, lead = 20, big = true, now, remind = true }) {
+    this.net = net; this.lead = lead; this.remind = remind; this.plan = net.plan(dest, big); this.other = net.plan(dest, !big); this.started = now;
     this.tFix = 0; this.snapR = null; this.km = this.hr = this.hrMin = this.w = NaN; this.to = -1; this.lat = this.lon = NaN; this.off = 0;
     this.hist = []; this.pace = 1.15; this.wMin = this.oMin = Infinity; this.tMin = now; this.hr0 = NaN; this.t0 = now; this.kmMin = Infinity; this.over = 0; this.still = 0;
     this.passed = []; this.rung = {}; this.acked = false; this.ended = false; this.events = []; this.book = now + 30 * MIN; this.moving = false;
@@ -120,11 +120,20 @@ class Trip {
     const o = O.w; if (w < this.wMin || o < this.oMin) { this.wMin = Math.min(w, this.wMin); this.oMin = Math.min(o, this.oMin); this.tMin = t; }
     if (km < this.kmMin) { this.kmMin = km; this.over = 0; } else if (this.kmMin < 4 && km > this.kmMin + 1.5) this.over++;
     if (this.etaSafe() <= this.lead || direct < 1.5) this.ring('near', t);
-    if (this.rung.near && t - this.rung.near > 4 * MIN && (km < 2.5 || this.etaSafe() < 4)) this.ring('door', t);
+    // After the wake-up alarm: reminders at about 7 and 5 minutes, then 'your stop is next' at about 2. Each waits a minute after the last.
+    const nr = this.rung.near;
+    if (nr) {
+      const soon = this.etaSafe(), gap = t - Math.max(nr, this.rung.soon7 || 0, this.rung.soon5 || 0) >= MIN;
+      if (soon <= 2 || km < 1) { if (gap) this.ring('soon2', t); }
+      else if (this.remind && !this.rung.soon2 && soon <= 5) { if (gap) this.ring('soon5', t); }
+      else if (this.remind && !this.rung.soon2 && !this.rung.soon5 && soon <= 7) { if (gap) this.ring('soon7', t); }
+    }
     if (this.over >= 2 && this.moving) this.ring('passed', t);
     if (!this.rung.near && w > this.wMin + 25 && o > this.oMin + 25 && t - this.tMin > 30 * MIN) this.ring('wrong', t);
     if (km < 0.8 && !this.moving) { this.still = this.still || t; if (t - this.still > 6 * MIN && this.rung.near) this.arrived = true; } else this.still = 0;
   }
+  /* The person changed how early to be woken: move the booking now, not at the next fix. */
+  rebook() { if (this.tFix) this.book = this.tFix + Math.max(0, this.etaFast() - this.lead) * MIN; }
   /* Call about twice a minute, GPS or not. */
   tick(t, battery = 100, charging = true) {
     if (this.ended) return;
@@ -135,6 +144,6 @@ class Trip {
   nextIn() { if (!this.tFix || this.rung.near) return 5; const m = this.etaFast() - this.lead; return m > 60 ? 120 : m > 25 ? 60 : m > 8 ? 20 : 8; }
   ahead() { if (this.plan.dest < 0 && this.to < 0) return []; return this.net.ahead(this.plan, this.to); }
 }
-root.Dhukka = { Net, Trip, dist };
+root.Dhukka = { Net, Trip, dist, decode };
 if (typeof module !== 'undefined') module.exports = root.Dhukka;
 })(typeof window !== 'undefined' ? window : globalThis);

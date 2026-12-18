@@ -35,7 +35,7 @@ public final class MainActivity extends Activity implements LocationListener {
     private WebView web; private LocationManager lm; private volatile Location where; private boolean looking;
 
     @Override protected void onCreate(Bundle b) {
-        super.onCreate(b); lm = (LocationManager) getSystemService(LOCATION_SERVICE); FrameLayout f = new FrameLayout(this); f.setBackgroundColor(0xFF1D0810); web = new WebView(this); web.setBackgroundColor(0xFF1D0810); f.addView(web, new FrameLayout.LayoutParams(-1, -1)); setContentView(f);
+        super.onCreate(b); lm = (LocationManager) getSystemService(LOCATION_SERVICE); FrameLayout f = new FrameLayout(this); f.setBackgroundColor(0xFF0A1029); web = new WebView(this); web.setBackgroundColor(0xFF0A1029); f.addView(web, new FrameLayout.LayoutParams(-1, -1)); setContentView(f);
         f.setOnApplyWindowInsetsListener((v, i) -> {
             if (Build.VERSION.SDK_INT >= 30) { Insets s = i.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout() | WindowInsets.Type.ime()); v.setPadding(s.left, s.top, s.right, s.bottom); return WindowInsets.CONSUMED; }
             v.setPadding(i.getSystemWindowInsetLeft(), i.getSystemWindowInsetTop(), i.getSystemWindowInsetRight(), i.getSystemWindowInsetBottom()); return i.consumeSystemWindowInsets();
@@ -44,6 +44,15 @@ public final class MainActivity extends Activity implements LocationListener {
     }
 
     @Override protected void onNewIntent(Intent i) { super.onNewIntent(i); setIntent(i); resume(i); }
+
+    /** The phone's back button goes back one screen, like the arrow. During a trip it only hides the app; the trip goes on. */
+    @Override public void onBackPressed() {
+        web.evaluateJavascript("window.dhukkaBack?dhukkaBack():'leave'", v -> {
+            String r = v == null ? "" : v.replace("\"", "");
+            if ("done".equals(r)) return; if ("hide".equals(r)) { moveTaskToBack(true); return; }
+            MainActivity.super.onBackPressed();
+        });
+    }
 
     /** A trip the phone killed is started again as soon as the app is open. */
     private void resume(Intent i) {
@@ -178,6 +187,11 @@ public final class MainActivity extends Activity implements LocationListener {
         @JavascriptInterface public void share(final String text) { runOnUiThread(() -> open(Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text), null))); }
 
         @JavascriptInterface public void locate() { runOnUiThread(MainActivity.this::look); }
+
+        @JavascriptInterface public void alarm(final String json) { runOnUiThread(() -> { if (TripService.live != null) try { startService(new Intent(c, TripService.class).setAction(TripService.ALARM).putExtra("alarm", json)); } catch (RuntimeException ignored) { } }); }
+
+        /** Opens the dialler with the number typed in; the person presses call. No phone permission needed. */
+        @JavascriptInterface public void call(final String num) { runOnUiThread(() -> open(new Intent(Intent.ACTION_DIAL, Uri.parse("tel:" + num.replaceAll("[^0-9+]", ""))))); }
 
         @JavascriptInterface public void lang(String l) { Store.of(c).edit().putString("lang", "ne".equals(l) ? "ne" : "en").apply(); }
 

@@ -58,7 +58,7 @@ public final class AlarmReceiver extends BroadcastReceiver {
     static Notification.Builder dress(Context c, Notification.Builder b) {
         PendingIntent full = PendingIntent.getActivity(c, 13, new Intent(c, AlarmActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP), PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
         return b.setSmallIcon(R.drawable.ic_bus).setContentTitle(Store.pick(c, "Wake up", "उठ्नुहोस्")).setContentText(text(c)).setStyle(new Notification.BigTextStyle().bigText(text(c))).setCategory(Notification.CATEGORY_ALARM)
-            .setVisibility(Notification.VISIBILITY_PUBLIC).setColor(0xFFE11D48).setOngoing(true).setAutoCancel(false).setContentIntent(full).setFullScreenIntent(full, true);
+            .setVisibility(Notification.VISIBILITY_PUBLIC).setColor(0xFFE8364F).setOngoing(true).setAutoCancel(false).setContentIntent(full).setFullScreenIntent(full, true);
     }
 
     static String text(Context c) {
@@ -71,7 +71,9 @@ public final class AlarmReceiver extends BroadcastReceiver {
             case "dying": return ne ? "ब्याट्री सकिन लाग्यो (" + b + "%)। " + d + " " + km + " किमी। सहचालकलाई उठाइदिन भन्नुहोस्।" : "Phone at " + b + "% and about to die. " + km + " km to " + d + ". Ask the conductor to wake you.";
             case "passed": return ne ? d + " कटिसकेको हुन सक्छ। चालकलाई अहिल्यै भन्नुहोस्।" : "You may have gone past " + d + ". Tell the driver now.";
             case "wrong": return ne ? "बस " + d + " भन्दा टाढा जाँदैछ। सहचालकलाई सोध्नुहोस्।" : "The bus has been moving away from " + d + " for a while. Ask the conductor.";
-            case "door": return ne ? "ओर्लने बेला भयो। " + d + " " + km + " किमी। झोला लिएर ढोकातिर जानुहोस्।" : "This is your stop. " + km + " km to " + d + ". Take your bags to the door.";
+            case "soon2": return ne ? "अब तपाईंको ठाउँ आउँदैछ। " + d + " " + km + " किमी। झोला लिएर ढोकातिर जानुहोस्।" : "Your stop is next. " + km + " km to " + d + ". Take your bags and go to the door.";
+            case "soon7": return ne ? d + " करिब ७ मिनेटमा। तयार हुनुहोस्।" : d + " in about 7 min. Get ready.";
+            case "soon5": return ne ? d + " करिब ५ मिनेटमा। सामान मिलाउनुहोस्।" : d + " in about 5 min. Pack your things.";
             default: return ne ? d + " करिब " + min + " मिनेटमा। " + km + " किमी बाँकी।" : d + " in about " + min + " min. " + km + " km to go.";
         }
     }

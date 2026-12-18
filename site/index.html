@@ -12,37 +12,37 @@
 @font-face{font-family:Baloo;src:url(app/fonts/baloo-2-devanagari-800-normal.woff2);font-weight:800;unicode-range:U+0900-097F,U+200C-200D}
 @font-face{font-family:Baloo;src:url(app/fonts/baloo-2-latin-800-normal.woff2);font-weight:800;unicode-range:U+0000-00FF}
 @font-face{font-family:Mukta;src:url(app/fonts/mukta-devanagari-400-normal.woff2);unicode-range:U+0900-097F,U+200C-200D}
-@font-face{font-family:Mukta;src:url(app/fonts/mukta-latin-400-normal.woff2);unicode-range:U+0000-00FF}
 :root{color-scheme:dark}*{box-sizing:border-box}
-body{margin:0;background:#1d0810;color:#ffeef1;font:18px/1.55 Mukta,"Noto Sans Devanagari",system-ui,sans-serif}
+body{margin:0;background:#0a1029;color:#eef2ff;font:18px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Mukta,"Noto Sans Devanagari",sans-serif}
 h1,h2{font-family:Baloo,"Noto Sans Devanagari",sans-serif;line-height:1.05;margin:0}
-header{background:#e11d48;padding:28px max(6vw,18px) 0;overflow:hidden}
+header{background:linear-gradient(#121a3b,#16214a);padding:28px max(6vw,18px) 0;overflow:hidden}
 header p{max-width:34ch;font-size:21px;margin:12px 0 22px}
 h1{font-size:clamp(44px,9vw,92px);max-width:12ch;color:#fff}
-.a{display:inline-block;background:#fff;color:#2a0a14;font-weight:700;text-decoration:none;border-radius:16px;padding:15px 24px;margin:0 10px 12px 0}
-.b{background:#8f1230;color:#fff}
-a:focus-visible{outline:3px solid #9db8ff;outline-offset:3px}
+.logo{width:56px;height:56px;margin-bottom:14px}
+.a{display:inline-block;background:#e8364f;color:#fff;font-weight:700;text-decoration:none;border-radius:16px;padding:15px 24px;margin:0 10px 12px 0;box-shadow:0 8px 22px #e8364f40}
+.b{background:#18224a;color:#eef2ff;box-shadow:0 0 0 1px #28356c inset}
+a:focus-visible{outline:3px solid #8fb3ff;outline-offset:3px}
 svg{display:block;width:calc(100% + 12vw);margin:10px -6vw 0;min-width:640px}
 main{padding:46px max(6vw,18px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:38px 56px}
 h2{font-size:29px;margin-bottom:8px}main p,ol{margin:0;max-width:56ch}ol{padding-inline-start:1.2em}
-footer{padding:22px max(6vw,18px) 40px;color:#cf9fab;font-size:15px}
+footer{padding:22px max(6vw,18px) 40px;color:#7d8bbd;font-size:15px}
 </style>
 </head>
 <body>
 <header>
-<h1>ढुक्कले सुत्नुहोस्</h1>
+<img class="logo" src="app/icon.svg" alt=""><h1>ढुक्कले सुत्नुहोस्</h1>
 <p>Sleep on the night bus. Dhukka wakes you before your stop.</p>
 <a class="a" href="Dhukka.apk" download>Download for Android</a><a class="a b" href="app/">Use in the browser (iPhone)</a>
-<svg viewBox="0 0 1200 260" preserveAspectRatio="xMinYMax slice" aria-hidden="true"><path fill="#fff" d="M1010 24a40 40 0 1 0 31 62 33 33 0 0 1-31-62z"/><path fill="#b3163a" d="M0 170l130-92 92 56 140-112 124 92 110-54 160 96 136-70 124 62 184-84v196H0z"/><path fill="#7c1030" d="M0 206c150-60 270-48 420-12s330 18 450-18 210-30 330-14v98H0z"/><path fill="#1d0810" d="M0 236c240-26 450-12 690-4s360-8 510-14v42H0z"/><g fill="#fff"><rect x="190" y="150" width="250" height="78" rx="18"/></g><g fill="#2a0a14"><rect x="208" y="166" width="36" height="30" rx="5"/><rect x="254" y="166" width="36" height="30" rx="5"/><rect x="300" y="166" width="36" height="30" rx="5"/><rect x="346" y="166" width="36" height="30" rx="5"/><path d="M396 166h20a14 14 0 0 1 14 14v16h-34z"/></g><path fill="#fff" opacity=".2" d="M440 198l250 12v40l-250-30z"/><g fill="#1d0810" stroke="#fff" stroke-width="6"><circle cx="246" cy="230" r="17"/><circle cx="386" cy="230" r="17"/></g><path fill="#fff" d="M760 246v-44a24 24 0 0 1 48 0v44z"/><path fill="#e11d48" d="M760 214v-12a24 24 0 0 1 48 0v12z"/></svg>
+<svg viewBox="0 0 1200 260" preserveAspectRatio="xMinYMax slice" aria-hidden="true"><path fill="#ffd166" d="M1010 24a40 40 0 1 0 31 62 33 33 0 0 1-31-62z"/><path fill="#1b2650" d="M0 170l130-92 92 56 140-112 124 92 110-54 160 96 136-70 124 62 184-84v196H0z"/><path fill="#202d60" d="M0 206c150-60 270-48 420-12s330 18 450-18 210-30 330-14v98H0z"/><path fill="#0a1029" d="M0 236c240-26 450-12 690-4s360-8 510-14v42H0z"/><g fill="#e8364f"><rect x="190" y="150" width="250" height="78" rx="18"/></g><g fill="#ffd166"><rect x="208" y="166" width="36" height="30" rx="5"/><rect x="254" y="166" width="36" height="30" rx="5"/><rect x="300" y="166" width="36" height="30" rx="5"/><rect x="346" y="166" width="36" height="30" rx="5"/><path d="M396 166h20a14 14 0 0 1 14 14v16h-34z"/></g><path fill="#ffd166" opacity=".18" d="M440 198l250 12v40l-250-30z"/><g fill="#0a1029" stroke="#c9d2f2" stroke-width="6"><circle cx="246" cy="230" r="17"/><circle cx="386" cy="230" r="17"/></g><path fill="#c9d2f2" d="M760 246v-44a24 24 0 0 1 48 0v44z"/><path fill="#e8364f" d="M760 214v-12a24 24 0 0 1 48 0v12z"/></svg>
 </header>
 <main>
-<section><h2>How it works</h2><p>Choose where you get off and how many minutes of warning you want. Lock the phone and sleep. It rings loudly, even on silent, until you hold the button.</p></section>
-<section><h2>No internet needed</h2><p>The roads and 158 towns are inside the app. It needs GPS, not data or a SIM card.</p></section>
+<section><h2>How it works</h2><p>Choose where you get off and how many minutes of warning you want. Lock the phone and sleep. It rings loudly, even on silent, until you hold the button, then reminds you again at 7, 5 and 2 minutes.</p></section>
+<section><h2>No internet needed</h2><p>The map, the roads, 158 towns, about 1,000 smaller stops and villages, and 150 places to visit near the road are inside the app. It needs GPS, not data or a SIM card.</p></section>
 <section><h2>Your location stays with you</h2><p>No account, no ads, no tracking. The Android app does not have permission to use the internet, so it cannot send your location anywhere.</p></section>
 <section lang="ne"><h2>फोनमा कसरी राख्ने</h2><ol><li>माथिको बटन थिचेर डाउनलोड गर्नुहोस्।</li><li>फाइल खोल्नुहोस्। फोनले सोधे यो ब्राउजरलाई इन्स्टल गर्ने अनुमति दिनुहोस्।</li><li>सुत्नु अगाडि एपमा भएको जाँच बटन थिच्नुहोस्।</li></ol></section>
 <section><h2>This is an early version</h2><p>Test the alarm before you rely on it, and still tell the conductor where you get off. If it rings late or not at all, tell the person who sent you this link.</p></section>
 <section><h2>In the browser</h2><p>A web page stops when the phone locks, so keep the screen on and the charger in. On Android, use the app instead.</p></section>
 </main>
-<footer>Road data © OpenStreetMap contributors.</footer>
+<footer>Roads and stops © OpenStreetMap contributors. Outline and rivers: Natural Earth. Places to visit: Wikidata.</footer>
 </body>
 </html>

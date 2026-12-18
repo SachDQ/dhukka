@@ -37,6 +37,19 @@ final class Ringer {
         try { if (Build.VERSION.SDK_INT >= 26) vib.vibrate(VibrationEffect.createWaveform(p, 0), ALARM); else vib.vibrate(p, 0, ALARM); } catch (RuntimeException ignored) { }
     }
 
+    /** A short two-note chime and one buzz, for the 7 and 5 minute reminders. Leaves on() false, so a real alarm still takes over. */
+    void chime() {
+        try {
+            final MediaPlayer m = new MediaPlayer(); m.setAudioAttributes(ALARM); AssetFileDescriptor f = c.getResources().openRawResourceFd(R.raw.chime); m.setDataSource(f.getFileDescriptor(), f.getStartOffset(), f.getLength()); f.close();
+            m.prepare(); m.setVolume(0.6f, 0.6f); m.start(); h.postDelayed(() -> { try { m.stop(); } catch (IllegalStateException ignored) { } m.release(); }, 2500);
+        } catch (Exception ignored) { /* no sound: the buzz and the note still come */ }
+        try {
+            final Vibrator v = (Vibrator) c.getSystemService(Context.VIBRATOR_SERVICE); long[] p = {0, 220, 120, 220};
+            if (Build.VERSION.SDK_INT >= 26) v.vibrate(VibrationEffect.createWaveform(p, -1), ALARM); else v.vibrate(p, -1, ALARM);
+            h.postDelayed(v::cancel, 1500);
+        } catch (RuntimeException ignored) { }
+    }
+
     private final Runnable louder = new Runnable() {
         @Override public void run() { if (mp == null) return; loud = Math.min(1f, loud + 0.08f); try { mp.setVolume(loud, loud); } catch (IllegalStateException e) { return; } if (loud < 1f) h.postDelayed(this, 1500); }
     };

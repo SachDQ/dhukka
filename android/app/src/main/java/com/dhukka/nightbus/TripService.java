@@ -30,11 +30,11 @@ import org.json.JSONObject;
 
 /** Runs for the whole trip, screen off. Feeds GPS to the engine, keeps the booked alarm moving, and rings. */
 public final class TripService extends Service implements LocationListener {
-    static final String START = "start", STOP = "stop", ACK = "ack"; private static final int TRIP_ID = 1; private static final String QUIET = "trip1", WAKE = "wake1";
+    static final String START = "start", STOP = "stop", ACK = "ack", ALARM = "alarm"; private static final int TRIP_ID = 1, NUDGE_ID = 3; private static final String QUIET = "trip1", WAKE = "wake1";
     static volatile TripService live; static volatile String snapshot = "{}"; private static RoadNet roads;
 
     private final Handler h = new Handler(Looper.getMainLooper()); private LocationManager lm; private NotificationManager nm; private PowerManager.WakeLock lock; private Ringer ringer;
-    private TripEngine trip; private JSONObject ask; private String phase = "ride", reason = ""; private int seen, interval, battery = 100; private boolean charging; private long booked; private double total;
+    private TripEngine trip; private JSONObject ask; private String phase = "ride", reason = "", nudge; private long nudgeAt; private int seen, interval, battery = 100; private boolean charging; private long booked; private double total;
 
     @Override public IBinder onBind(Intent i) { return null; }
 
@@ -51,14 +51,15 @@ public final class TripService extends Service implements LocationListener {
         String a = in == null ? "" : String.valueOf(in.getAction());
         if (STOP.equals(a)) { finish(); return START_NOT_STICKY; }
         if (ACK.equals(a)) { acknowledge(); return START_STICKY; }
+        if (ALARM.equals(a)) { change(in.getStringExtra("alarm")); return START_STICKY; }
         SharedPreferences s = Store.of(this); boolean fresh = START.equals(a);
         if (!fresh && (trip != null || !s.getBoolean("trip", false))) { if (trip == null) stopSelf(); return START_STICKY; }
         try { // Android restarts a killed service without a trip attached: pick up the saved one
             ask = new JSONObject(fresh ? in.getStringExtra("trip") : s.getString("ask", "{}"));
             foreground();
             if (roads == null) { InputStreamReader r = new InputStreamReader(getAssets().open("roads.txt"), "UTF-8"); roads = new RoadNet(r); r.close(); }
-            long now = System.currentTimeMillis(); trip = new TripEngine(roads, ask.optInt("i", -1), ask.optDouble("lat"), ask.optDouble("lon"), ask.optInt("lead", 20), ask.optBoolean("big", true), now);
-            seen = 0; phase = "ride"; reason = ""; interval = 0; booked = 0; total = fresh ? 0 : ask.optDouble("total", 0);
+            long now = System.currentTimeMillis(); trip = new TripEngine(roads, ask.optInt("i", -1), ask.optDouble("lat"), ask.optDouble("lon"), ask.optInt("lead", 20), ask.optBoolean("big", true), now, ask.optBoolean("remind", true));
+            seen = 0; phase = "ride"; reason = ""; nudge = null; interval = 0; booked = 0; total = fresh ? 0 : ask.optDouble("total", 0);
             if (fresh) { s.edit().putBoolean("trip", true).putString("ask", ask.toString()).putString("en", plain(ask.optString("en"))).putString("ne", plain(ask.optString("ne"))).remove("crash").remove("last").commit(); ringer.stop(); nm.cancel(AlarmReceiver.WAKE_ID); }
             else trip.book = s.getLong("book", trip.book);
             live = this; if (!lock.isHeld()) lock.acquire(30 * 60 * TripEngine.MIN); listen(5);
@@ -83,7 +84,7 @@ public final class TripService extends Service implements LocationListener {
         Notification.Builder b = Build.VERSION.SDK_INT >= 26 ? new Notification.Builder(this, QUIET) : new Notification.Builder(this).setPriority(Notification.PRIORITY_LOW);
         if (total > 0 && known) b.setProgress(100, (int) Math.max(0, Math.min(100, 100 - 100 * trip.km / total)), false);
         if (Build.VERSION.SDK_INT >= 31) b.setForegroundServiceBehavior(Notification.FOREGROUND_SERVICE_IMMEDIATE);
-        return b.setSmallIcon(R.drawable.ic_bus).setContentTitle(title).setContentText(text).setColor(0xFFE11D48).setOngoing(true).setOnlyAlertOnce(true).setShowWhen(false).setVisibility(Notification.VISIBILITY_PUBLIC).setCategory(Notification.CATEGORY_NAVIGATION).setContentIntent(open).build();
+        return b.setSmallIcon(R.drawable.ic_bus).setContentTitle(title).setContentText(text).setColor(0xFFE8364F).setOngoing(true).setOnlyAlertOnce(true).setShowWhen(false).setVisibility(Notification.VISIBILITY_PUBLIC).setCategory(Notification.CATEGORY_NAVIGATION).setContentIntent(open).build();
     }
 
     private static String time(double m, boolean ne) { int t = (int) Math.max(1, Math.round(m)), hr = t / 60, mn = t % 60; return (hr > 0 ? hr + (ne ? " घण्टा " : " h ") : "") + mn + (ne ? " मिनेट" : " min"); }
@@ -134,12 +135,32 @@ public final class TripService extends Service implements LocationListener {
 
     private static String near(double km) { return Double.isNaN(km) ? "?" : km < 10 ? String.format(Locale.US, "%.1f", km) : "" + Math.round(km); }
 
+    /** How early to wake, and whether to remind at 7 and 5 minutes, changed during the trip. */
+    private void change(String json) {
+        if (trip == null || json == null) return;
+        try { JSONObject o = new JSONObject(json); trip.lead = o.optInt("lead", trip.lead); trip.remind = o.optBoolean("remind", trip.remind); ask.put("lead", trip.lead).put("remind", trip.remind); Store.of(this).edit().putString("ask", ask.toString()).apply(); }
+        catch (JSONException ignored) { return; }
+        trip.rebook(); book(trip.book); publish();
+    }
+
     /* ---------- ringing ---------- */
+    /** 7 and 5 minutes before: a short chime, a buzz and a note, not the full alarm. */
+    private void nudge(String kind) {
+        nudge = kind; nudgeAt = System.currentTimeMillis(); ringer.chime(); boolean ne = Store.ne(this); String d = plain(ask.optString(ne ? "ne" : "en")); boolean seven = "soon7".equals(kind);
+        String text = ne ? d + " करिब " + (seven ? "७" : "५") + " मिनेटमा। " + (seven ? "तयार हुनुहोस्।" : "सामान मिलाउनुहोस्।") : d + " in about " + (seven ? 7 : 5) + " min. " + (seven ? "Get ready." : "Pack your things.");
+        PendingIntent open = PendingIntent.getActivity(this, 15, new Intent(this, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP), PendingIntent.FLAG_IMMUTABLE);
+        Notification.Builder b = Build.VERSION.SDK_INT >= 26 ? new Notification.Builder(this, WAKE) : new Notification.Builder(this).setPriority(Notification.PRIORITY_HIGH);
+        nm.notify(NUDGE_ID, b.setSmallIcon(R.drawable.ic_bus).setContentTitle(Store.pick(this, "Getting close", "नजिक आइपुग्दै")).setContentText(text).setCategory(Notification.CATEGORY_REMINDER).setVisibility(Notification.VISIBILITY_PUBLIC).setColor(0xFFE8364F).setAutoCancel(true).setContentIntent(open).build());
+    }
+
     private void react() {
         while (trip != null && seen < trip.events.size()) {
-            TripEngine.Event e = trip.events.get(seen++); if (ringer.on() && !"near".equals(e.kind) && !"passed".equals(e.kind)) continue; // do not talk over a louder alarm
+            TripEngine.Event e = trip.events.get(seen++);
+            if ("soon7".equals(e.kind) || "soon5".equals(e.kind)) { if (!ringer.on()) nudge(e.kind); continue; }
+            if (ringer.on() && !"near".equals(e.kind) && !"passed".equals(e.kind)) continue; // do not talk over a louder alarm
+            nm.cancel(NUDGE_ID);
             phase = "ring"; reason = e.kind; Store.of(this).edit().putString("reason", reason).putString("km", near(trip.km)).putString("min", "" + Math.max(1, Math.round(trip.etaLikely()))).putInt("battery", battery).commit();
-            ringer.start("door".equals(reason)); h.removeCallbacks(hush); h.postDelayed(hush, ("near".equals(reason) || "lost".equals(reason) || "passed".equals(reason) ? 20 : 3) * TripEngine.MIN); Notification.Builder b = Build.VERSION.SDK_INT >= 26 ? new Notification.Builder(this, WAKE) : new Notification.Builder(this).setPriority(Notification.PRIORITY_MAX); nm.notify(AlarmReceiver.WAKE_ID, AlarmReceiver.dress(this, b).build());
+            ringer.start("soon2".equals(reason)); h.removeCallbacks(hush); h.postDelayed(hush, ("near".equals(reason) || "lost".equals(reason) || "passed".equals(reason) ? 20 : 3) * TripEngine.MIN); Notification.Builder b = Build.VERSION.SDK_INT >= 26 ? new Notification.Builder(this, WAKE) : new Notification.Builder(this).setPriority(Notification.PRIORITY_MAX); nm.notify(AlarmReceiver.WAKE_ID, AlarmReceiver.dress(this, b).build());
         }
     }
 
@@ -147,7 +168,7 @@ public final class TripService extends Service implements LocationListener {
     private final Runnable hush = new Runnable() { @Override public void run() { ringer.stop(); } };
 
     private void acknowledge() {
-        h.removeCallbacks(hush); ringer.stop(); nm.cancel(AlarmReceiver.WAKE_ID); if (trip == null) { if (live == null) stopSelf(); return; }
+        h.removeCallbacks(hush); ringer.stop(); nm.cancel(AlarmReceiver.WAKE_ID); nm.cancel(NUDGE_ID); if (trip == null) { if (live == null) stopSelf(); return; }
         phase = trip.rung.containsKey("near") ? "awake" : "ride"; reason = ""; publish();
     }
 
@@ -155,7 +176,7 @@ public final class TripService extends Service implements LocationListener {
         if (trip == null) { snapshot = "{}"; return; }
         try {
             JSONObject o = new JSONObject(); o.put("phase", Double.isNaN(trip.km) ? "" : phase).put("reason", reason).put("destI", ask.optInt("i", -1)).put("dLat", ask.optDouble("lat", 0)).put("dLon", ask.optDouble("lon", 0)).put("dEn", ask.optString("en")).put("dNe", ask.optString("ne"));
-            o.put("lead", trip.lead).put("big", ask.optBoolean("big", true)).put("book", trip.book).put("tFix", trip.tFix).put("to", trip.to).put("passed", new JSONArray(trip.passed)).put("offRoad", trip.offRoad).put("battery", battery);
+            o.put("lead", trip.lead).put("remind", trip.remind).put("big", ask.optBoolean("big", true)).put("book", trip.book); if (nudge != null) o.put("nudge", nudge).put("nudgeAt", nudgeAt); o.put("tFix", trip.tFix).put("to", trip.to).put("passed", new JSONArray(trip.passed)).put("offRoad", trip.offRoad).put("battery", battery);
             if (!Double.isNaN(trip.km)) o.put("km", trip.km).put("eta", trip.etaLikely()).put("alarm", trip.tFix + (long) (Math.max(0, trip.etaLikely() * 0.85 - trip.lead) * TripEngine.MIN)).put("total", Math.max(total, 1)).put("lat", trip.lat).put("lon", trip.lon);
             else { // just restarted and no GPS yet: show where the bus was last seen, with its real age
                 JSONObject was = new JSONObject(Store.of(this).getString("last", "{}")); if (was.has("km")) { was.put("phase", phase).put("reason", reason).put("book", trip.book).put("battery", battery); o = was; }
@@ -165,7 +186,7 @@ public final class TripService extends Service implements LocationListener {
     }
 
     private void finish() {
-        if (trip != null) trip.ended = true; trip = null; live = null; snapshot = "{}"; h.removeCallbacks(tick); h.removeCallbacks(hush); lm.removeUpdates(this); ringer.stop(); AlarmReceiver.cancel(this); Store.of(this).edit().putBoolean("trip", false).commit();
+        if (trip != null) trip.ended = true; trip = null; live = null; snapshot = "{}"; h.removeCallbacks(tick); h.removeCallbacks(hush); lm.removeUpdates(this); ringer.stop(); AlarmReceiver.cancel(this); nm.cancel(NUDGE_ID); Store.of(this).edit().putBoolean("trip", false).commit();
         if (lock.isHeld()) lock.release(); stopForeground(true); stopSelf();
     }
 

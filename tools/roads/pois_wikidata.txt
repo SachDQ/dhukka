@@ -1,0 +1,188 @@
+# Places to visit in Nepal with a position, from Wikidata (CC0), read 18 Dec 2026.
+# name | Nepali name | lon lat | kind | Wikipedia languages
+# kind: 1 temple, 2 Buddhist, 4 lake, 5 waterfall, 6 park or reserve, 7 museum, 8 palace, fort or old square, 9 old site, 10 cave, 12 viewpoint, 13 sight, 14 park or garden
+Ashok Binayak Temple|अशोक विनायक|85.9247 26.7286|1|4
+Bhagwati Temple|भगवती मन्दिर राजविराज|86.975277777 26.9025|1|3
+Tintale|तिनतले|83.9313 27.8829|13|1
+Siddha Baba Temple|सिद्धबाबा मन्दिर|83.4686 27.722|1|6
+Supa Deurali Temple|सुपादेउराली मन्दिर|83.1336951 27.9002247|1|5
+Sankha park|शङ्ख पार्क|85.34256944 27.73327222|14|2
+Kamal lake|रुक्मिणी ताल|82.625555555 28.614166666|4|2
+Maitidevi Temple|मैतीदेवी|85.33408 27.70595|1|2
+Bulbule Lake|बुलबुले ताल|81.619444444 28.581388888|4|6
+Bagh Bhairab Temple|बाघभैरव मन्दिर|85.276463597 27.679442602|1|6
+Pokali waterfall|पोकली झरना|86.271343 27.424476|5|3
+Panchase Lake|पञ्चासे ताल|83.787478 28.234541|4|1
+Changu Narayan Temple|चाँगुनारायण मन्दिर|85.42777778 27.71638889|1|24
+Narayanhiti Palace|नारायणहिटी दरवार|85.32 27.71555556|7|26
+Budhanilkantha Temple|बूढानीलकण्ठ मन्दिर|85.36222222 27.77805556|1|22
+Nadhiman Lake|नाढीमन ताल|85.62475 26.9328|4|1
+Kanakpatti Palace|कनकपट्टी दरबार|86.66256 26.65517|8|1
+Gajendra Chowk|गजेन्द्र चौक|86.748538 26.539581|8|1
+Mohini waterfall|मोहिनी झरना|85.1454227 27.6025921|5|3
+Rajaji Than|राजाजी थान|86.59 26.56|1|1
+Kubinde Daha|कुपिन्डे दह|82.287222222 28.670555555|4|3
+Tribhuvan Sadan|त्रिभुवन सदन|85.317466085 27.715450841|8|5
+Bardiya National Park|बर्दिया राष्ट्रिय निकुञ्ज|81.47 28.47|6|28
+Davis Falls|पाताले छाँगो|83.95924 28.19008|5|13
+Matatirtha Temple|मातातीर्थ मन्दिर|85.231064003 27.679622357|1|3
+Jaleshwar Mahadev Temple|जलेश्वर महादेव मन्दिर|85.796785 26.651107|1|3
+Degutale Temple|देगुतले मन्दिर|85.324906655 27.672949759|1|1
+Sindhuligadhi War Museum|सिन्धुलीगढी युद्व संग्रहालय|85.955381722 27.280756567|7|3
+Shashwat Dham|सिजी मन्दिर|84.211388888 27.677222222|1|3
+Bhairabi Temple|भैरवी मन्दिर (नुवाकोट)|85.16375 27.912583333|1|4
+Kapileshwar Temple|कपिलेश्वरनाथ महादेव मन्दिर|85.945277777 26.727666666|1|2
+Simba waterfall|सिम्बा झरना|85.3031 27.567|5|4
+Jhor waterfall|झोर झरना|85.3222 27.801|5|5
+Chisapani Gadhi|चिसापानी गढी|85.1375 27.558333333|8|2
+Tindhare Waterfall|तिनधारे झरना|85.5463734 27.5019549|5|2
+Barju Taal|बर्जु ताल|87.173222222 26.485444444|4|3
+Pashupatinath Temple|पशुपतिनाथको मन्दिर|85.348645 27.710495|1|45
+Kathmandu Zoo|सदर चिडियाखाना, नेपाल|85.3109334 27.6731849|13|11
+Bindhyabasini Temple|विन्ध्यवासिनी मन्दिर|83.984166666 28.237777777|1|10
+Tal Barahi Temple|तालबाराही मन्दिर|83.9536 28.2074|1|9
+Sankata Temple|संकटा मन्दिर, काठमाडौं|85.31215 27.70238056|1|5
+Maya Devi Temple|मायादेवी मन्दिर|83.275788 27.469554|1|26
+Swargadwari|स्वर्गद्वारी|84.6744 28.1214|1|6
+Sindhuli Gadhi|सिन्धुलीगढी|86.601666666 27.473333333|8|4
+Bishnupaduka, Dharan|विष्णुपादुका|87.247925 26.823536111|1|2
+Harinandeshwar Mahadev Mandir||86.746853 26.540952|1|1
+Barah Bigha||85.92324 26.736564|14|1
+Rajarshi Janak Mandir||85.928088888 26.72915|1|2
+Parasnath Temple||84.801268 27.1123116|1|1
+Bolbam Dham||83.35435 27.6756963|1|1
+Bharat Lake||85.472 27.108|4|3
+Jakhera Tal||82.573333333 27.875277777|4|2
+Barhakune Daha||82.485555555 28.073333333|4|3
+Samai Mai Temple||83.046805555 27.551805555|1|1
+Rishikesh Temple||83.432222222 27.937222222|1|1
+Makwanpur Gadhi||85.147507993 27.411027156|8|2
+Hariharpur Gadhi||85.482973647 27.3164169|8|2
+Upardanggadhi||84.582777777 27.761666666|9|1
+Jit Gadhi||83.459554228 27.7034416|8|1
+Ichangu Narayan Temple||85.2515 27.7262|1|1
+Amarnaryan Temple||83.547777777 27.867777777|1|1
+Taalpokhara||83.8795 27.8765|4|2
+Panauti Museum||85.517110309 27.584753413|7|1
+Indreshwar Mahadev Temple||85.517566433 27.585253478|1|1
+Balkumari temple||85.385 27.6759|1|2
+Andhimul Temple||84.447 27.93|1|1
+Chintang Devi temple||87.2041 26.955|1|1
+Satyawati temple||83.5357 27.7598|1|1
+Rana Ujeshwori Bhagwati temple||83.544 27.868|1|2
+Valmiki Ashram||80.270874492 26.597018197|1|3
+Purandhara waterfall||82.0188 28.197|5|2
+World Peace Pagoda, Lumbini||83.276276 27.498857|2|5
+Bhadrakali Temple||84.007083333 28.2125|1|3
+Gopal Fun Park||87.3076172 26.4603683|13|1
+Bhairabsthan Temple||83.478611111 27.869722222|1|2
+Ali Taal||80.49 29.09|4|2
+Chyasilin Mandap||85.42856 27.67205|1|1
+Salahesh Fulbari||86.4475 26.714444444|14|3
+Dakneshwori Temple||86.62 26.51|1|3
+Aircraft Museum Dhangadhi||80.588377535 28.707477113|7|3
+Aircraft Museum Kathmandu||85.353559714 27.694002649|7|3
+Shree Siddha Baghnath Baba Dham||82.626388888 27.780277777|1|2
+Kulpani Mandir||82.709862 27.807071|1|2
+Chandrabhoga Gadhi||86.6865608 26.668989|9|2
+Kamadhenu Mandir||83.66 28.26|1|1
+Siddha cave||84.41852 27.94838|10|3
+Pujarimath Museum||85.435578 27.673263|7|5
+Royal Thai Monastery Lumbini Nepal||83.278363 27.480881|2|1
+Thrangu Tashi Yangtse Monastery||85.5825 27.57111111|2|4
+Ganeshthan Temple||84.44861111 27.70611111|1|3
+Kopan Monastery||85.36416667 27.74222222|2|8
+Gokarneshwor Mahadev temple||85.38777778 27.73944444|1|3
+Shanti Stupa|विश्व शान्ति स्तूप|83.94474 28.20103|2|11
+Rupse Falls|रूप्से झरना|83.6361 28.5555|5|8
+Ranighat Palace|रानीमहल|83.314 27.5535|8|11
+Mandavya Temple|माण्डव्य मन्दिर|83.570895 27.825836|1|1
+Bageshwori Temple|बागेश्वरी मन्दिर, नेपालगञ्ज|81.6238 28.0617|1|7
+Krishna Mandir|पाटनको कृष्ण मन्दिर|85.324915492 27.673599022|1|6
+Diyalo Bangala|दियालो बङ्गला|84.436328183 27.710101008|8|4
+Daunne Devi Temple|दाउन्ने देवी|83.837 27.55|1|3
+Jal Binayak Temple|जलविनायक|85.29333333 27.65833333|1|5
+Chinnamasta Bhagawati|छिन्नमस्ता भगवती|86.7486 26.6667|1|11
+Hanuman Dhoka|हनुमान ढोका|85.3075 27.70416667|8|16
+Swayambhunath|स्वयम्भूनाथ|85.29 27.715|1|34
+Hyatung Falls|ह्यातुङ झरना|87.5753 27.2072|5|5
+Taudaha Lake|टौदह|85.282 27.6487|4|11
+Suryavinayak Temple|सूर्यविनायक|85.4234 27.6563|1|6
+Sheshnarayan Temple|शेषनारायण मन्दिर|85.27 27.63|1|5
+Ramagrama stupa|रामग्राम स्तूप|83.681111111 27.497777777|2|11
+Patan Durbar Square|पाटन दरवार क्षेत्र|85.32571389 27.67306667|8|21
+Palanchok Bhagawati Temple|पलाञ्चोक|85.67388889 27.62861111|1|5
+Natural History Museum of Nepal|प्राकृतिक इतिहास संग्रहालय नेपाल|85.287943491 27.714513519|7|6
+Nagdaha|नागदह|85.3331 27.6246|4|4
+Maula Kalika Temple|मौलाकालिका मन्दिर|84.4088 27.7275|1|8
+Maratika Cave|मरातिक गुफा|86.622391666 27.190061111|10|8
+Koshi Tappu Wildlife Reserve|कोशी टप्पु वन्यजन्तु आरक्ष|87.0 26.65|6|13
+Kasthamandap|काष्ठमण्डप|85.30583 27.704|1|10
+Jagdishpur Reservoir|जगदीशपुर जलाशय|83.101388888 27.62|4|7
+Basantapur Durbar Square|वसन्तपुर दरवार क्षेत्र|85.30708333 27.704075|8|25
+Guphapokhari|गुफापोखरी|87.506388888 27.285277777|4|3
+Guhyeshwari Temple|गुह्येश्वरी|85.35333333 27.71111111|1|11
+Gadhimai|गढीमाई|85.0466 26.9932|1|9
+Ranipokhari|रानी पोखरी|85.315447 27.707847|4|15
+Doleshwor Mahadeva Temple|देालेश्वर माहादेव नेपाल|85.43805556 27.63888889|1|5
+Dakshinkali Temple|दक्षिणकाली भगवती|85.25 27.58333333|1|14
+Chandeshwari temple|चण्डेश्वरी मन्दिर|85.53222222 27.63583333|1|5
+Budhasubba|बुढा सुब्बा|87.3 26.82|1|5
+Blackbuck Conservation Area|कृष्णसार संरक्षण क्षेत्र|81.33 28.25|6|5
+Bhaktapur Durbar Square|भक्तपुर दरवार क्षेत्र|85.42845278 27.67218333|8|20
+Bajrayogini Temple|बज्रयोगिनी मन्दिर|85.483 27.747|1|6
+Ambikeshwori Temple|अम्बिकेश्वरी मन्दिर, दाङ|82.48777778 28.045|1|4
+Begnas Lake|बेगनास ताल|84.1 28.171666666|4|18
+Rupa Lake|रुपा ताल|84.11111111 28.14861111|4|11
+Meghauli|मेघौली|84.21 27.58|6|7
+Arjundhara Dham|अर्जुनधारा धाम|87.988 26.685277777|1|3
+Janaki Mandir|जानकी मन्दिर|85.9257 26.7304|1|26
+Shivapuri Nagarjun National Park|शिवपुरी नागार्जुन राष्ट्रिय निकुञ्ज|85.39 27.795|6|20
+Suryachaur|सुर्यचौर|85.3105702 27.8232055|12|3
+Kajin Sara|काजिन सारा ताल|84.256166666 28.496861111|4|4
+Ghorkha Palace|गोरखा दरबार|84.6289 28.0044|8|6
+Dantakali Temple|दन्तकाली मन्दिर|87.2909 26.8186|1|3
+Kalika Bhagawati Temple|कालिका मन्दिर, बागलुङ|83.613577777 28.2559|1|6
+Pindeshwor Temple|पिण्डेश्वर|87.2946 26.8133|1|4
+Indra Sarowar Lake|इन्द्र सरोबर ताल|85.15977 27.60092|4|2
+Bat Cave|चमेरा गुफा, पोखरा|83.975930555 28.267463888|10|7
+Gupteshwor Mahadev Cave|गुप्तेश्वर गुफा|83.957777777 28.189444444|10|8
+Todke waterfall|टोड्के झरना|87.943055555 27.044166666|5|4
+Bhaleshwor Mahadev Temple|भालेश्वर महादेव मन्दिर|85.2054 27.6661|1|6
+Jakhera Lake|जखेरा ताल|82.573611111 27.875|4|3
+Chandikalika Temple|सतौं चण्डीकालीका|83.831666666 28.101666666|1|3
+Kailash Cave|कैलाश गुफा|83.919166666 28.086388888|10|2
+Alam Devi Temple|आलम देवी|83.524863888 27.952652777|1|3
+Ramghatdham|रामघाटधाम|83.912777777 27.873888888|1|1
+Rajdevi mandir|राजदेवी मन्दिर|85.3158 26.7683|1|1
+International Mountain Museum|अन्तर्राष्ट्रिय पर्वतीय सङ्ग्रहालय|83.98286 28.190065|7|6
+Bhutandevi Mandir|भूटनदेवी मन्दिर|85.0232 27.4241|1|4
+Manakamana Temple|मनकामना मन्दिर|84.583333333 27.9|1|16
+Shuklaphanta National Park|शुक्लाफाँट वन्यजन्तु आरक्ष|80.229 28.8402|6|21
+Namaste Falls|नमस्ते झरना|87.33 26.871111111|5|6
+Dolakha Bhimsen Temple|दोलखा भीमसेन|86.0892 27.649|1|6
+Tansen Durbar|तानसेन दरवार|83.545138888 27.867361111|7|6
+Dungeshwor Temple|डुङ्गेश्वर मन्दिर|81.58 28.78|1|6
+Kankalini Temple|कंकालिनी मन्दिर|86.92 26.55|1|11
+Neureni lake|न्युरेनी ताल|84.048611111 28.191666666|4|3
+Gudal lake|गुँदे ताल|84.041555555 28.191527777|4|3
+Maidi lake|मैदी ताल|84.08103527 28.176502805|4|4
+Depang lake|दिपाङ ताल|84.069 28.18|4|5
+Kumbheshwar Temple|कुम्भेश्वर मन्दिर|85.3258 27.6767|1|9
+Khaste lake|खास्टे ताल|84.05 28.194444444|4|5
+Patan Museum|पाटन सङ्ग्रहालय|85.325222222 27.673444444|7|8
+Mahendra Cave|महेन्द्र गुफा|83.9797 28.2714|10|12
+Nyatapola Temple|न्यातपोल मन्दिर|85.4293 27.6714|1|13
+Phewa Lake|फेवा ताल|83.947222222 28.214166666|4|31
+Lamo waterfall|लामोझरना|84.523 27.824|5|4
+Kelidighat|केलादीघाट|83.931666666 27.875|1|1
+Jhilmila Lake|झिलमिला ताल|80.1846398 29.0680169|4|4
+Shambhunath Temple|शम्भुनाथ मन्दिर|86.685865 26.628691|1|9
+Karya Binayak Temple|कार्यविनायक मन्दिर|85.302375 27.63186944|1|5
+Rajdevi Temple|राजदेवी मन्दिर, राजविराज|86.74861111 26.54055556|1|8
+Boudhanath|बौद्धनाथ|85.361944 27.721389|2|46
+Changu Narayan Temple|चाँगुनारायण मन्दिर|85.42777778 27.71638889|1|24
+Muktinath Temple|मुक्तिनाथ|83.870833 28.816667|1|16
+Singha Durbar|सिंहदरवार|85.32525278 27.69826944|8|18
+Banke National Park|बाँके राष्ट्रिय निकुञ्ज|81.9128 28.1911|6|20
+Parsa National Park|पर्सा वन्यजन्तु आरक्ष|84.33333333 27.46666667|6|16

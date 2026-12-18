@@ -20,17 +20,24 @@ final class TripEngine {
 
     private static final class Past { long t, stop; double hr, lat, lon; }
 
-    final RoadNet net; final RoadNet.Plan plan, other; final int lead; final long started;
+    final RoadNet net; final RoadNet.Plan plan, other; int lead; final long started; boolean remind;
     long tFix, book, tMin, t0, still; RoadNet.Road road; int to = -1;
     double km = Double.NaN, hr = Double.NaN, hrMin = Double.NaN, w = Double.NaN, lat = Double.NaN, lon = Double.NaN, direct = Double.NaN;
     double pace = 1.15, wMin = Double.POSITIVE_INFINITY, oMin = Double.POSITIVE_INFINITY, hr0 = Double.NaN, kmMin = Double.POSITIVE_INFINITY; int over; boolean moving, offRoad, arrived, ended;
     private final ArrayDeque<Past> hist = new ArrayDeque<>(); final List<Integer> passed = new ArrayList<>(); final Map<String, Long> rung = new HashMap<>(); final List<Event> events = new ArrayList<>();
 
-    TripEngine(RoadNet net, int dest, double lat, double lon, int lead, boolean big, long now) {
-        this.net = net; this.lead = lead; plan = net.plan(dest, lat, lon, big); other = net.plan(dest, lat, lon, !big); started = now; tMin = now; t0 = now; book = now + 30 * MIN;
+    TripEngine(RoadNet net, int dest, double lat, double lon, int lead, boolean big, long now) { this(net, dest, lat, lon, lead, big, now, true); }
+
+    TripEngine(RoadNet net, int dest, double lat, double lon, int lead, boolean big, long now, boolean remind) {
+        this.net = net; this.lead = lead; this.remind = remind; plan = net.plan(dest, lat, lon, big); other = net.plan(dest, lat, lon, !big); started = now; tMin = now; t0 = now; book = now + 30 * MIN;
     }
 
     private void ring(String kind, long t) { if (rung.containsKey(kind) || ended) return; rung.put(kind, t); events.add(new Event(kind, t, km)); }
+
+    /** The person changed how early to be woken: move the booking now, not at the next fix. */
+    void rebook() { if (tFix > 0) book = tFix + (long) (Math.max(0, etaFast() - lead) * MIN); }
+
+    private long at(String kind) { Long v = rung.get(kind); return v == null ? 0 : v; }
 
     double etaLikely() { return hr / Math.max(0.6, pace) * 60; }
 
@@ -60,7 +67,12 @@ final class TripEngine {
         if (km < kmMin) { kmMin = km; over = 0; } else if (kmMin < 4 && km > kmMin + 1.5) over++;
         if (etaSafe() <= lead || dir < 1.5) ring("near", t);
         Long near = rung.get("near");
-        if (near != null && t - near > 4 * MIN && (km < 2.5 || etaSafe() < 4)) ring("door", t);
+        if (near != null) { // after the wake-up alarm: about 7 and 5 minutes, then 'your stop is next' at about 2
+            double soon = etaSafe(); boolean gap = t - Math.max(near, Math.max(at("soon7"), at("soon5"))) >= MIN;
+            if (soon <= 2 || km < 1) { if (gap) ring("soon2", t); }
+            else if (remind && !rung.containsKey("soon2") && soon <= 5) { if (gap) ring("soon5", t); }
+            else if (remind && !rung.containsKey("soon2") && !rung.containsKey("soon5") && soon <= 7) { if (gap) ring("soon7", t); }
+        }
         if (over >= 2 && moving) ring("passed", t);
         if (near == null && w > wMin + 25 && o.w > oMin + 25 && t - tMin > 30 * MIN) ring("wrong", t);
         if (km < 0.8 && !moving) { if (still == 0) still = t; if (t - still > 6 * MIN && near != null) arrived = true; } else still = 0;
