@@ -1,0 +1,20 @@
+// Only needed for Android Studio and for the Play Store bundle (gradle bundleRelease).
+// The everyday test app is built by tools/build_apk.sh, which needs no Gradle at all.
+plugins { id "com.android.application" version "8.10.1" }
+
+android {
+    namespace "com.dhukka.nightbus"
+    compileSdk 36
+    defaultConfig {
+        applicationId "com.dhukka.nightbus"
+        minSdk 24
+        targetSdk 36
+        versionCode((System.getenv("BUILD_NUMBER") ?: "1").toInteger())
+        versionName "0.1"
+    }
+    sourceSets { main { assets.srcDirs = ["../../web", "../../shared"] } } // the screens and the road map live outside the Android folder
+    signingConfigs { test { storeFile file("../test-signing.jks"); storePassword "dhukka-test"; keyAlias "dhukka"; keyPassword "dhukka-test" } }
+    buildTypes { debug { signingConfig signingConfigs.test } release { minifyEnabled false; signingConfig signingConfigs.test } } // swap in your own upload key for Play
+    compileOptions { sourceCompatibility JavaVersion.VERSION_11; targetCompatibility JavaVersion.VERSION_11 }
+    lint { checkReleaseBuilds false; abortOnError false }
+}

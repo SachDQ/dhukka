@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="night">#FF1D0810</color>
+    <color name="simrik">#FFE11D48</color>
+    <style name="Night" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/night</item>
+        <item name="android:statusBarColor">@color/night</item>
+        <item name="android:navigationBarColor">@color/night</item>
+        <item name="android:colorAccent">@color/simrik</item>
+    </style>
+    <style name="Alarm" parent="Night">
+        <item name="android:windowBackground">@color/simrik</item>
+        <item name="android:statusBarColor">@color/simrik</item>
+        <item name="android:navigationBarColor">@color/simrik</item>
+    </style>
+</resources>

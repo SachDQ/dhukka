@@ -1,0 +1,53 @@
+# On every push: checks the alarm rules, builds the Android app with Google's own tools, puts it on the
+# repository's Releases page, and publishes the site: the landing page, the app to download, and the web version at /app/.
+# The site needs one switch: Settings > Pages > Source: GitHub Actions. The Releases page works without it.
+name: Build app and site
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-24.04 # this image already has Java 17, Node and Google's Android tools
+    steps:
+      - uses: actions/checkout@v6
+      - name: Web and Android alarm rules must agree
+        run: tests/parity.sh 60
+      - name: Simulated nights through the real Android service
+        continue-on-error: true
+        run: tests/fake_android/run.sh "$(ls -d "$ANDROID_HOME"/platforms/android-*/ | grep -E 'android-[0-9]+/$' | sort -V | tail -1)android.jar" 60
+      - name: Build the app
+        env:
+          BUILD_NUMBER: ${{ github.run_number }}
+          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
+          SIGNING_PASS: ${{ secrets.SIGNING_PASS }}
+        run: tools/build_apk.sh
+      - name: Put the app on the Releases page
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "v0.1.${{ github.run_number }}" dist/Dhukka.apk --target "$GITHUB_SHA" --title "Dhukka 0.1.${{ github.run_number }}" --notes "Early test version. Do not rely on it yet, ask the conductor too."
+      - name: Put the site together
+        run: |
+          mkdir -p _site/app && cp -r site/. _site/ && cp -r web/. _site/app/ && cp dist/Dhukka.apk _site/
+          sed -i "s/'dhukka-1'/'dhukka-${{ github.run_number }}'/" _site/app/sw.js # so phones that used the web version fetch the new one
+          grep -q "dhukka-${{ github.run_number }}" _site/app/sw.js
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+  publish:
+    needs: build
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dhukka</title>
+<meta name="description" content="Sleep on the night bus. Dhukka wakes you before your stop, with no internet.">
+<meta name="theme-color" content="#1d0810">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:Baloo;src:url(fonts/baloo-2-devanagari-800-normal.woff2);font-weight:800;unicode-range:U+0900-097F,U+200C-200D,U+20B9,U+25CC}
+@font-face{font-family:Baloo;src:url(fonts/baloo-2-latin-800-normal.woff2);font-weight:800;unicode-range:U+0000-00FF,U+2013-2026}
+@font-face{font-family:Mukta;src:url(fonts/mukta-devanagari-400-normal.woff2);font-weight:400;unicode-range:U+0900-097F,U+200C-200D,U+20B9,U+25CC}
+@font-face{font-family:Mukta;src:url(fonts/mukta-latin-400-normal.woff2);font-weight:400;unicode-range:U+0000-00FF,U+2013-2026}
+@font-face{font-family:Mukta;src:url(fonts/mukta-devanagari-600-normal.woff2);font-weight:600;unicode-range:U+0900-097F,U+200C-200D,U+20B9,U+25CC}
+@font-face{font-family:Mukta;src:url(fonts/mukta-latin-600-normal.woff2);font-weight:600;unicode-range:U+0000-00FF,U+2013-2026}
+:root{color-scheme:dark;--night:#1d0810;--deep:#321221;--line:#7b3549;--rose:#f7cdd5;--text:#ffeef1;--dim:#cf9fab;--sim:#e11d48;--sky:#9db8ff;--ink:#2a0a14}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}html{scrollbar-width:none}
+body{margin:0;background:var(--night);color:var(--text);font:17px/1.45 Mukta,"Noto Sans Devanagari",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:Baloo,Mukta,"Noto Sans Devanagari",system-ui,sans-serif;font-weight:800;line-height:1.08;margin:0}
+button,input{font:inherit;color:inherit}
+button{border:0;border-radius:14px;min-height:48px;padding:10px 16px;background:var(--deep);cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.go{background:var(--sim);color:#fff;font-weight:600;font-size:19px;width:100%;min-height:58px}
+.go[disabled]{opacity:.45}
+.ghost{background:none;color:var(--rose);text-decoration:underline;text-underline-offset:3px}
+#app{min-height:100%;max-width:480px;margin:auto;display:flex;flex-direction:column;padding:calc(14px + env(safe-area-inset-top)) 18px calc(18px + env(safe-area-inset-bottom));gap:16px}
+.top{display:flex;align-items:center;justify-content:space-between}
+.top b{font-family:Baloo,sans-serif;font-size:25px;line-height:1}
+.top button{min-height:40px;padding:4px 14px;border-radius:20px}
+.scene{display:block;width:calc(100% + 36px);margin:-4px -18px 0;height:auto}
+.find{width:100%;min-height:56px;border:2px solid var(--line);border-radius:14px;background:var(--deep);padding:8px 16px;font-size:19px}
+.find::placeholder{color:var(--dim)}
+.hits{display:grid;gap:2px;margin:0;padding:0;list-style:none}
+.hits button{width:100%;display:flex;justify-content:space-between;gap:12px;text-align:start;background:none;border-radius:8px;border-bottom:1px solid var(--deep);padding:10px 4px}
+.hits small,.dim{color:var(--dim)}
+.pick{background:var(--rose);color:var(--ink);border-radius:26px 26px 10px 10px;padding:16px 18px 14px}
+.pick h2{font-size:34px}.pick p{margin:2px 0 0}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}
+.seg button{padding:8px 4px}.seg [aria-pressed=true]{background:var(--rose);color:var(--ink);font-weight:600}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--deep)}
+.row p{margin:0}.row small{display:block;color:var(--dim);line-height:1.3}.row button{flex:none}
+.ok{color:var(--sky);font-weight:600}.bad{color:#ff8fa3;font-weight:600}
+.stone{align-self:center;width:min(236px,74%);background:var(--rose);color:var(--ink);border-radius:118px 118px 6px 6px;overflow:hidden;text-align:center;padding-bottom:14px;border-bottom:8px solid #14050b}
+.stone h2{font-size:29px;background:var(--sim);color:#fff;padding:44px 12px 12px;margin-bottom:8px;border-bottom:5px solid var(--ink)}.stone .big{font-size:58px;display:block}.stone .big small{font-size:24px}
+.strip{position:relative;height:34px;margin:0 2px}
+.strip i{position:absolute;top:15px;height:4px;border-radius:2px;background:var(--line);left:30px;right:30px}
+.strip i+i{background:var(--rose);right:auto;width:calc((100% - 60px)*var(--f))}
+.strip svg{position:absolute;top:3px;width:28px;height:28px;fill:var(--rose)}
+.strip .m{left:-2px}.strip .s{right:-2px}.strip .b{left:calc(30px + (100% - 60px)*var(--f) - 16px);width:32px;fill:#fff}
+.road{list-style:none;margin:0;padding:0}
+.road li{position:relative;display:flex;justify-content:space-between;gap:10px;padding:7px 0 7px 32px}
+.road li::before{content:"";position:absolute;left:10px;top:0;bottom:0;width:4px;background:var(--line)}
+.road li:first-child::before{top:50%}.road li:last-child::before{bottom:50%}
+.road li::after{content:"";position:absolute;left:5px;top:calc(50% - 7px);width:14px;height:14px;border-radius:50%;background:var(--night);border:3px solid var(--rose)}
+.road .p{color:var(--dim)}.road .p::after{background:var(--line);border-color:var(--line)}
+.road .h{font-weight:600}.road .h::after{background:#fff;border-color:var(--sim);width:20px;height:20px;left:2px;top:calc(50% - 10px)}
+.road .d{font-weight:600;font-size:20px}.road .d::after{background:var(--rose);border-radius:8px 8px 2px 2px;height:20px;top:calc(50% - 10px)}
+.road .m::after{display:none}.road .m button{min-height:36px;padding:2px 0;background:none;color:var(--rose);text-decoration:underline;text-underline-offset:3px}
+.note{background:var(--deep);border-radius:12px;padding:12px 14px;margin:0}
+.foot{margin-top:auto;display:grid;gap:10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+body.ring{background:var(--sim)}
+.ringing{flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;text-align:center}
+.ringing h1{font-size:clamp(46px,15vw,72px)}.ringing p{font-size:23px;margin:0;line-height:1.3}
+.hold{position:relative;overflow:hidden;background:#fff;color:var(--ink);min-height:92px;font-size:24px;font-weight:600;border-radius:46px;touch-action:none;user-select:none;-webkit-user-select:none}
+.hold span{position:relative}.hold::before{content:"";position:absolute;inset:0;background:var(--rose);transform:scaleX(0);transform-origin:left}
+.hold.on::before{transform:scaleX(1);transition:transform 1.5s linear}
+.shake{animation:sh .5s infinite}@keyframes sh{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+.ticks{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ticks button{text-align:start}.ticks [aria-pressed=true]{background:var(--rose);color:var(--ink)}
+.off{position:fixed;inset:0;background:#000;color:#cf9fab;display:grid;place-content:center;text-align:center;padding:30px;z-index:5}
+@media (prefers-reduced-motion:reduce){.shake{animation:none}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script src="data.js"></script>
+<script src="engine.js"></script>
+<script src="driver.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>
